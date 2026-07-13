@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: customs-broker-yemen-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: customs-broker-yemen-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+
+databases:
+  - name: customs-broker-yemen-db
+    plan: free
+    databaseName: customs_broker
+    user: customs_broker_app
